@@ -117,3 +117,4 @@ export PATH=/home/manuel/.opencode/bin:$PATH
 export TASKRC="$HOME/Nextcloud2/Taskwarrior/taskrc"
 export TASKDATA="$HOME/Nextcloud2/Taskwarrior"
 alias tt="taskwarrior-tui"
+export PATH="$HOME/.opencode/bin:$PATH"
