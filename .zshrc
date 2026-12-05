@@ -118,3 +118,13 @@ export TASKRC="$HOME/Nextcloud2/Taskwarrior/taskrc"
 export TASKDATA="$HOME/Nextcloud2/Taskwarrior"
 alias tt="taskwarrior-tui"
 export PATH="$HOME/.opencode/bin:$PATH"
+
+cobib() {
+  command cobib "$@"
+  local exit_code=$?
+  # Si se modificó la base de datos (TUI sin argumentos, add, modify, delete, import, undo, redo)
+  if [[ $exit_code -eq 0 && ( $# -eq 0 || "$1" =~ ^(add|modify|delete|import|undo|redo)$ ) ]]; then
+    command cobib export -b "$HOME/Nextcloud2/papers/papers.bib" >/dev/null 2>&1
+  fi
+  return $exit_code
+}
