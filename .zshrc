@@ -119,12 +119,25 @@ export TASKDATA="$HOME/Nextcloud2/Taskwarrior"
 alias tt="taskwarrior-tui"
 export PATH="$HOME/.opencode/bin:$PATH"
 
+# cobib
+cobib-sync() {
+  local bib_dest="$HOME/Nextcloud2/papers/papers.bib"
+  local bib_tmp=$(mktemp /tmp/cobib_sync_XXXXXX.bib)
+  if command cobib export --bibtex "$bib_tmp" >/dev/null 2>&1; then
+    mv -f "$bib_tmp" "$bib_dest"
+  else
+    rm -f "$bib_tmp"
+    return 1
+  fi
+}
+
 cobib() {
   command cobib "$@"
   local exit_code=$?
-  # Si se modificó la base de datos (TUI sin argumentos, add, modify, delete, import, undo, redo)
-  if [[ $exit_code -eq 0 && ( $# -eq 0 || "$1" =~ ^(add|modify|delete|import|undo|redo)$ ) ]]; then
-    command cobib export -b "$HOME/Nextcloud2/papers/papers.bib" >/dev/null 2>&1
+  # Si se modificó la base de datos (TUI sin argumentos, add, modify, delete, import, undo, redo, edit)
+  if [[ $exit_code -eq 0 && ( $# -eq 0 || "$1" =~ ^(add|modify|delete|import|undo|redo|edit)$ ) ]]; then
+    cobib-sync
   fi
   return $exit_code
 }
+
